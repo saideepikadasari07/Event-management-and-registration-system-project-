@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Event</title>
+    <style>
+        body { font-family: Arial; background: #eef; text-align: center; }
+        .box {
+            background: white; padding: 30px; margin: 50px auto;
+            width: 400px; border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            background: #2196F3; color: white; padding: 10px;
+            border: none; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>{{ username }}</h2>
+    <h3>Select Event</h3>
+
+    <form method="POST">
+        {% for event in events %}
+            <input type="radio" name="event" value="{{ event }}" required> {{ event }} <br><br>
+        {% endfor %}
+        <button type="submit">Next</button>
+    </form>
+</div>
+
+</body>
+</html>

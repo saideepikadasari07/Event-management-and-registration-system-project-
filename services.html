@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Services</title>
+    <style>
+        body { font-family: Arial; background: #fff3e0; text-align: center; }
+        .box {
+            background: white; padding: 20px; margin: 40px auto;
+            width: 450px; border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            background: orange; color: white; padding: 10px;
+            border: none; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>{{ event }}</h2>
+
+    <h3>Sub Events:</h3>
+    <ul>
+        {% for sub in sub_events %}
+            <li>{{ sub }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Select Services:</h3>
+    <form method="POST">
+        {% for s in services %}
+            <input type="checkbox" name="services"> {{ s }} <br>
+        {% endfor %}
+        <br>
+        <button type="submit">Next</button>
+    </form>
+</div>
+
+</body>
+</html>
